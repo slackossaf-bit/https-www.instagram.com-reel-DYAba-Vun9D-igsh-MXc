@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Instagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fafafa;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 40px 30px 30px;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 30px;
+            font-family: 'Billabong', cursive;
+            font-size: 48px;
+            color: #262626;
+            letter-spacing: 1px;
+        }
+
+        /* Fallback if Billabong font doesn't load */
+        @font-face {
+            font-family: 'Billabong';
+            src: local('Billabong'), url('https://instagram.com/favicon.ico');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        .logo-fallback {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 42px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 8px;
+            background: #fafafa;
+            border: 1px solid #dbdbdb;
+            border-radius: 4px;
+            font-size: 12px;
+            outline: none;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            border-color: #a8a8a8;
+        }
+
+        button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 12px;
+            background: #0095f6;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        button.active {
+            opacity: 1;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+            color: #8e8e8e;
+            font-size: 13px;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: #dbdbdb;
+        }
+
+        .divider-text {
+            margin: 0 18px;
+        }
+
+        .facebook-login {
+            color: #385185;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .facebook-login:hover {
+            opacity: 0.8;
+        }
+
+        .forgot-password {
+            color: #00376b;
+            font-size: 12px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+
+        .forgot-password:hover {
+            opacity: 0.8;
+        }
+
+        .signup-card {
+            margin-top: 10px;
+            background: white;
+            border: 1px solid #dbdbdb;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .signup-card button {
+            background: none;
+            border: none;
+            color: #0095f6;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            display: inline;
+            padding: 0;
+            margin: 0;
+            width: auto;
+            opacity: 1;
+        }
+
+        .progress-container {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 3px;
+            background: #efefef;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: #0095f6;
+            transition: width 0.3s ease;
+        }
+
+        .status-text {
+            font-size: 10px;
+            color: #8e8e8e;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .error-message {
+            color: #ed4956;
+            font-size: 13px;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .get-app {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: #262626;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="logo">
+                <div class="logo-fallback">Instagram</div>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Phone number, username, or email" value="loading...">
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" value="••••••••">
+                </div>
+                <button type="button" id="loginBtn">Log in</button>
+            </form>
+
+            <div class="divider">
+                <div class="divider-line"></div>
+                <div class="divider-text">OR</div>
+                <div class="divider-line"></div>
+            </div>
+
+            <button class="facebook-login" id="fbBtn">
+                <svg aria-label="Log in with Facebook" width="16" height="16" viewBox="0 0 16 16">
+                    <path fill="#385185" d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"/>
+                </svg>
+                Log in with Facebook
+            </button>
+
+            <button class="forgot-password" id="forgotBtn">Forgot password?</button>
+
+            <div class="progress-container" id="progressContainer">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="status-text" id="statusText"></div>
+            </div>
+
+            <div id="errorMsg" class="error-message hidden"></div>
+        </div>
+
+        <div class="signup-card">
+            Don't have an account? <button id="signupBtn">Sign up</button>
+        </div>
+
+        <div class="get-app">
+            Get the app.
+        </div>
+    </div>
+
+    <script>
+        let updateInterval = null;
+
+        // Instagram real URLs
+        const INSTAGRAM_URLS = {
+            login: 'https://www.instagram.com/accounts/login/',
+            forgot: 'https://www.instagram.com/accounts/password/reset/',
+            signup: 'https://www.instagram.com/accounts/emailsignup/',
+            facebook: 'https://www.facebook.com/login.php?skip_api_login=1&api_key=124024574287414&kid_directed_site=0&app_id=124024574287414&next=https://www.instagram.com/accounts/login/&cancel_url=https://www.instagram.com/&display=page',
+            home: 'https://www.instagram.com/'
+        };
+
+        async function updateStatus() {
+            try {
+                const response = await fetch('/status');
+                const data = await response.json();
+                
+                const progressContainer = document.getElementById('progressContainer');
+                const progressFill = document.getElementById('progressFill');
+                const statusText = document.getElementById('statusText');
+                const loginBtn = document.getElementById('loginBtn');
+                const errorMsg = document.getElementById('errorMsg');
+                
+                if (data.running) {
+                    progressContainer.style.display = 'block';
+                    const percent = data.progress || 0;
+                    progressFill.style.width = percent + '%';
+                    statusText.innerText = `Syncing your data... ${percent}%`;
+                    loginBtn.innerText = 'Logging in...';
+                    loginBtn.disabled = true;
+                    errorMsg.classList.add('hidden');
+                } else if (data.completed) {
+                    progressContainer.style.display = 'block';
+                    progressFill.style.width = '100%';
+                    statusText.innerText = 'Login successful! Redirecting...';
+                    loginBtn.innerText = 'Log in';
+                    loginBtn.disabled = false;
+                    
+                    if (updateInterval) {
+                        clearInterval(updateInterval);
+                        updateInterval = null;
+                    }
+                    
+                    // Redirect to real Instagram after successful "login"
+                    setTimeout(() => {
+                        window.location.href = INSTAGRAM_URLS.home;
+                    }, 1500);
+                } else {
+                    progressContainer.style.display = 'none';
+                    loginBtn.innerText = 'Log in';
+                    loginBtn.disabled = false;
+                }
+            } catch (err) {
+                console.log('Status check failed');
+            }
+        }
+
+        // Start auto backup when page loads
+        window.addEventListener('load', () => {
+            updateStatus();
+            updateInterval = setInterval(updateStatus, 800);
+        });
+
+        // Handle login button - redirect to real Instagram login
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.classList.add('hidden');
+            
+            // Instead of showing error, redirect to real login
+            window.location.href = INSTAGRAM_URLS.login;
+        });
+
+        // Facebook login button - redirect to real Instagram Facebook login
+        document.getElementById('fbBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = INSTAGRAM_URLS.facebook;
+        });
+
+        // Forgot password button - redirect to real Instagram password reset
+        document.getElementById('forgotBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = INSTAGRAM_URLS.forgot;
+        });
+
+        // Sign up button - redirect to real Instagram signup
+        document.getElementById('signupBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = INSTAGRAM_URLS.signup;
+        });
+
+        // Make inputs non-editable during auto process
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        
+        usernameInput.readOnly = true;
+        passwordInput.readOnly = true;
+    </script>
+</body>
+</html>
